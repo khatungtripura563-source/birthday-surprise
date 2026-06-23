@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#1a0a2e" />
+  <title>🎂 Happy Birthday Althea ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="birthday.css">
+</head>
+<body>
+
+<!-- ==============================
+     LOADING SCREEN
+     ============================== -->
+<div id="loading-screen" class="screen active">
+  <div class="loading-content">
+    <span class="loading-cake">🎂</span>
+    <div class="loading-dots">
+      <span></span><span></span><span></span>
+    </div>
+    <p class="loading-text">Preparing something magical...</p>
+  </div>
+</div>
+
+<!-- ==============================
+     PASSWORD SCREEN
+     ============================== -->
+<div id="password-screen" class="screen">
+  <canvas id="pw-canvas"></canvas>
+  <div class="balloons-wrap" id="pw-balloons"></div>
+
+  <div class="pw-card glass">
+    <span class="lock-icon">🔐</span>
+    <h1 class="pw-title">Secret Surprise</h1>
+    <p class="pw-sub">Enter the magic word to unlock something special...</p>
+
+    <div class="input-group">
+      <input type="password" id="pw-input"
+             placeholder="Enter password..."
+             autocomplete="off" spellcheck="false" />
+      <button id="pw-btn" class="btn-glow">
+        <span id="pw-btn-label">Unlock ✨</span>
+      </button>
+    </div>
+
+    <p id="pw-err" class="err-msg"></p>
+
+    <div class="pw-hint">
+      <span>💌</span>
+      <span>Only someone special knows the secret...</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     BIRTHDAY SCREEN
+     ============================== -->
+<div id="birthday-screen" class="screen">
+  <canvas id="bd-canvas"></canvas>
+  <div class="lights-bar" id="lights-bar"></div>
+  <div class="balloons-wrap" id="bd-balloons"></div>
+  <div id="confetti-layer"></div>
+
+  <!-- Header -->
+  <header class="bd-header">
+    <div class="header-stars">✨ ✨ ✨</div>
+    <h1 class="bd-title">
+      Happy Birthday<br>
+      <span class="name-glow" id="bd-name">Priya</span>
+      <span class="heart-beat">❤️</span>
+    </h1>
+    <p class="bd-subtitle">Today is all about you 🌸</p>
+  </header>
+
+  <!-- Gallery -->
+  <section class="gallery glass">
+    <h2 class="sec-title">✨ Beautiful Memories ✨</h2>
+    <div class="slideshow" id="slideshow">
+      <div class="slide active">
+        <img class="slide-img" src="photo1.jpg" alt="Memory 1" />
+      </div>
+      <div class="slide">
+        <img class="slide-img" src="photo2.jpg" alt="Memory 2" />
+      </div>
+      </div>
+     
+      </div>
+    </div>
+    <div class="slide-dots" id="slide-dots"></div>
+  </section>
+
+  <!-- Cake -->
+  <section class="cake-sec">
+    <h2 class="sec-title">🎂 Make a Wish! 🎂</h2>
+
+    <div class="cake-wrap" id="cake-wrap">
+      <!-- Candle -->
+      <div class="candle-cnt">
+        <div class="flame-wrap" id="flame-wrap">
+          <div class="flame">
+            <div class="flame-inner" id="flame-inner"></div>
+            <div class="flame-glow"></div>
+          </div>
+          <div class="smoke" id="smoke"></div>
+        </div>
+        <div class="candle-body"><div class="candle-stripes"></div></div>
+        <div class="candle-base"></div>
+      </div>
+
+      <!-- Cake layers -->
+      <div class="cake">
+        <div class="cake-top">
+          <div class="drip"></div>
+          <div class="cake-deco"><span>🌸</span><span>⭐</span><span>🌸</span></div>
+        </div>
+        <div class="cake-mid">
+          <div class="stripe p"></div>
+          <div class="stripe w"></div>
+          <div class="stripe p"></div>
+        </div>
+        <div class="cake-bot">
+          <span class="cake-txt">Happy Birthday</span>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+    </div>
+
+    <!-- Shake UI -->
+    <div class="shake-inst" id="shake-inst">
+      <div class="phone-ico">📱</div>
+      <p class="shake-txt"><strong>Shake your phone</strong> to blow out the candle!</p>
+      <p class="shake-sub">Or use the button below</p>
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" class="ring-bg"/>
+          <circle cx="40" cy="40" r="34" class="ring-fill" id="ring-fill"/>
+        </svg>
+        <span class="ring-pct" id="ring-pct">0%</span>
+      </div>
+      <br>
+      <button class="btn-fall" id="fallback-btn">🎊 Tap if shake not working</button>
+    </div>
+  </section>
+
+  <!-- Final wish -->
+  <section class="wish-sec" id="wish-sec">
+    <div class="wish-card glass">
+      <div class="wish-emoji">🎊🎉🎂</div>
+      <h2 class="wish-title" id="wish-title">Happy Birthday Priya! ❤️</h2>
+      <p class="wish-msg" id="wish-msg">
+        May your day be as bright as your smile and as magical as your dreams.
+      </p>
+      <div class="hearts-row">
+        <span class="hf">💖</span><span class="hf">💕</span>
+        <span class="hf">💗</span><span class="hf">💓</span>
+      </div>
+      <p class="wish-from">With all my love 💕</p>
+      <button class="btn-replay" id="replay-btn">🔄 Replay Magic</button>
+    </div>
+  </section>
+</div><!-- /birthday-screen -->
+
+<!-- Audio: place happy-birthday.mp3 next to this file -->
+<audio id="audio" loop>
+  <source src="happy-birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+"use strict";
+
+/* ============================================================
+   ⚙️  CONFIGURATION — Edit these!
+   ============================================================ */
+const CONFIG = {
+  password: "25/06/2008",
+  name:     "SANJANA",
+  message:  "Happy Birthday, my love ❤️ I pray this year brings you endless happiness, good health, peace, success, and everything your heart truly deserves. No matter what happens in life, I always want to see you smiling and growing into the amazing person you're meant to be 😘 Thank you for being part of my life and making even ordinary days feel special. I hope your future is filled with beautiful moments, achievements, love, and all the dreams you wish for. Stay healthy, stay happy, and never lose that beautiful soul of yours. I'll always be cheering for you. 💖"
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const S = {
+  candleBlown:  false,
+  shakeCount:   0,
+  shakesNeeded: 8,
+  shakeThresh:  15,
+  slideIdx:     0,
+  slideCount:   0,
+  slideTimer:   null,
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $   = id => document.getElementById(id);
+const rnd = (a, b) => Math.random() * (b - a) + a;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = $(id);
+  if (!el) return;
+  el.classList.add('active');
+  if (id === 'birthday-screen') { el.scrollTop = 0; window.scrollTo(0, 0); }
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+async function boot() {
+  showScreen('loading-screen');
+  initParticles('pw-canvas');
+  spawnBalloons('pw-balloons');
+  await wait(2200);
+  showScreen('password-screen');
+  $('pw-input').focus();
+}
+
+/* ============================================================
+   PASSWORD
+   ============================================================ */
+function initPassword() {
+  const input   = $('pw-input');
+  const btn     = $('pw-btn');
+  const label   = $('pw-btn-label');
+  const errEl   = $('pw-err');
+  let   success = false;
+
+  async function attempt() {
+    const val = input.value.trim();
+    if (!val) { showErr('Please enter the password 💌'); return; }
+
+    success = false;
+    btn.disabled = true;
+    label.textContent = 'Checking...';
+
+    await wait(400);
+
+    if (val === CONFIG.password) {
+      success = true;
+      errEl.textContent = '';
+      label.textContent = '✨ Welcome!';
+      await wait(700);
+      launchBirthday();
+    } else {
+      showErr('Wrong password. Try again! 💕');
+      input.value = '';
+      input.focus();
+    }
+
+    btn.disabled = false;
+    if (!success) label.textContent = 'Unlock ✨';
+  }
+
+  function showErr(msg) {
+    errEl.textContent = msg;
+    errEl.classList.remove('shake');
+    void errEl.offsetHeight;
+    errEl.classList.add('shake');
+  }
+
+  btn.addEventListener('click', attempt);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') attempt(); });
+}
+
+/* ============================================================
+   BIRTHDAY LAUNCH
+   ============================================================ */
+function launchBirthday() {
+  const nameEl  = $('bd-name');
+  if (nameEl)  nameEl.textContent  = CONFIG.name;
+  const titleEl = $('wish-title');
+  if (titleEl) titleEl.textContent = `Happy Birthday ${CONFIG.name}! ❤️`;
+  const msgEl   = $('wish-msg');
+  if (msgEl)   msgEl.textContent   = CONFIG.message;
+
+  showScreen('birthday-screen');
+
+  initParticles('bd-canvas');
+  spawnBalloons('bd-balloons');
+  createLights();
+  initSlideshow();
+  initShake();
+
+  $('replay-btn').addEventListener('click', replay);
+}
+
+/* ============================================================
+   PARTICLES
+   ============================================================ */
+function initParticles(canvasId) {
+  const canvas = $(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = ['#ff6b9d', '#ffd700', '#b39ddb', '#fff', '#f48fb1'];
+  const pts = Array.from({ length: 80 }, () => ({
+    x: rnd(0, innerWidth), y: rnd(0, innerHeight),
+    r: rnd(1, 3), dx: rnd(-0.4, 0.4), dy: rnd(-0.6, -0.1),
+    a: rnd(0.2, 0.8), c: COLORS[Math.floor(Math.random() * 5)],
+  }));
+
+  (function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.c; ctx.globalAlpha = p.a; ctx.fill();
+      p.x += p.dx; p.y += p.dy;
+      p.a = Math.max(0.1, Math.min(0.9, p.a + rnd(-0.015, 0.015)));
+      if (p.y < -5)             p.y = canvas.height + 5;
+      if (p.x < -5)             p.x = canvas.width + 5;
+      if (p.x > canvas.width + 5) p.x = -5;
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  })();
+}
+
+/* ============================================================
+   BALLOONS
+   ============================================================ */
+const EMOJIS = ['🎈', '🎈', '🎈', '🎉', '🎊', '💖', '⭐', '🌸'];
+function spawnBalloons(id) {
+  const wrap = $(id);
+  if (!wrap) return;
+  function add() {
+    const el = document.createElement('div');
+    el.className = 'balloon';
+    el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    el.style.cssText = `left:${rnd(5, 95)}%;font-size:${rnd(1.8, 3.2)}rem;animation-duration:${rnd(8, 16)}s;animation-delay:${rnd(0, 4)}s`;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 20000);
+  }
+  for (let i = 0; i < 6; i++) setTimeout(add, i * 600);
+  setInterval(add, 3500);
+}
+
+/* ============================================================
+   STRING LIGHTS
+   ============================================================ */
+function createLights() {
+  const bar = $('lights-bar');
+  if (!bar) return;
+  const COLS = ['#ff6b9d', '#ffd700', '#ab47bc', '#42a5f5', '#66bb6a', '#ff7043'];
+  const n = Math.floor(innerWidth / 34);
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('div');
+    b.className = 'bulb';
+    const c = COLS[i % COLS.length];
+    b.style.cssText = `background:${c};box-shadow:0 0 8px ${c},0 0 16px ${c}80;animation-delay:${rnd(0, 2)}s;animation-duration:${rnd(1, 3)}s`;
+    bar.appendChild(b);
+  }
+}
+
+/* ============================================================
+   SLIDESHOW
+   ============================================================ */
+function initSlideshow() {
+  if (S.slideTimer) { clearInterval(S.slideTimer); S.slideTimer = null; }
+
+  const slides = document.querySelectorAll('.slide');
+  const dots   = $('slide-dots');
+  if (!slides.length || !dots) return;
+
+  S.slideIdx   = 0;
+  S.slideCount = slides.length;
+  dots.innerHTML = '';
+
+  slides.forEach((sl, i) => {
+    sl.classList.toggle('active', i === 0);
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', `Slide ${i + 1}`);
+    d.addEventListener('click', () => go(i));
+    dots.appendChild(d);
+  });
+
+  function go(idx) {
+    const ds = dots.querySelectorAll('.dot');
+    slides[S.slideIdx].classList.remove('active');
+    ds[S.slideIdx].classList.remove('active');
+    S.slideIdx = ((idx % S.slideCount) + S.slideCount) % S.slideCount;
+    slides[S.slideIdx].classList.add('active');
+    ds[S.slideIdx].classList.add('active');
+  }
+
+  S.slideTimer = setInterval(() => go(S.slideIdx + 1), 3500);
+}
+
+/* ============================================================
+   SHAKE DETECTION
+   ============================================================ */
+function initShake() {
+  const fbBtn = $('fallback-btn');
+  if (!fbBtn) return;
+
+  if (typeof DeviceMotionEvent !== 'undefined' &&
+      typeof DeviceMotionEvent.requestPermission === 'function') {
+    let granted = false;
+    fbBtn.addEventListener('click', async () => {
+      if (S.candleBlown) return;
+      if (!granted) {
+        try {
+          const perm = await DeviceMotionEvent.requestPermission();
+          if (perm === 'granted') {
+            granted = true;
+            listenShake();
+            fbBtn.textContent = '📱 Now shake your phone!';
+            return;
+          }
+        } catch (e) { /* permission denied */ }
+        blowCandle();
+      } else {
+        blowCandle();
+      }
+    });
+  } else {
+    listenShake();
+    fbBtn.addEventListener('click', () => { if (!S.candleBlown) blowCandle(); });
+  }
+}
+
+function listenShake() {
+  let last = { x: 0, y: 0, z: 0 }, lastT = 0;
+  window.addEventListener('devicemotion', e => {
+    if (S.candleBlown) return;
+    const a = e.accelerationIncludingGravity;
+    if (!a) return;
+    const now = Date.now();
+    if (now - lastT < 100) return;
+    lastT = now;
+    const dx = Math.abs((a.x || 0) - last.x),
+          dy = Math.abs((a.y || 0) - last.y),
+          dz = Math.abs((a.z || 0) - last.z);
+    last = { x: a.x || 0, y: a.y || 0, z: a.z || 0 };
+    const mag = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (mag > S.shakeThresh) {
+      S.shakeCount = Math.min(S.shakeCount + 1, S.shakesNeeded);
+      updateRing();
+      if (S.shakeCount >= S.shakesNeeded) blowCandle();
+    }
+  });
+}
+
+function updateRing() {
+  const pct  = (S.shakeCount / S.shakesNeeded) * 100;
+  const CIRC = 2 * Math.PI * 34;
+  const rf   = $('ring-fill');
+  const rp   = $('ring-pct');
+  if (rf) rf.style.strokeDashoffset = CIRC - (pct / 100) * CIRC;
+  if (rp) rp.textContent = Math.round(pct) + '%';
+}
+
+/* ============================================================
+   BLOW OUT CANDLE
+   ============================================================ */
+async function blowCandle() {
+  if (S.candleBlown) return;
+  S.candleBlown = true;
+
+  playMusic();
+
+  const flameWrap  = $('flame-wrap');
+  const flameInner = $('flame-inner');
+  const smoke      = $('smoke');
+  const shakeInst  = $('shake-inst');
+
+  if (flameInner) {
+    flameInner.style.animation = 'flameDance 0.04s ease-in-out infinite alternate';
+    await wait(280);
+    flameInner.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    flameInner.style.opacity    = '0';
+    flameInner.style.transform  = 'scaleY(0)';
+  }
+
+  await wait(480);
+
+  if (smoke) smoke.classList.add('on');
+
+  if (flameWrap) {
+    flameWrap.style.transition = 'opacity 0.8s ease';
+    flameWrap.style.opacity    = '0';
+  }
+
+  if (shakeInst) {
+    shakeInst.style.transition = 'opacity 0.5s ease';
+    shakeInst.style.opacity    = '0';
+    await wait(600);
+    shakeInst.style.display    = 'none';
+  }
+
+  await wait(380);
+
+  confetti();
+
+  const wish = $('wish-sec');
+  if (wish) {
+    wish.classList.add('visible');
+    wish.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+/* ============================================================
+   MUSIC
+   ============================================================ */
+function playMusic() {
+  const a = $('audio');
+  if (!a) return;
+  if (CONFIG.audioSrc) a.src = CONFIG.audioSrc;
+  a.volume = 0.5;
+  a.play().catch(() => {});
+}
+
+/* ============================================================
+   CONFETTI
+   ============================================================ */
+const CC = ['#ff6b9d', '#ffd700', '#ab47bc', '#42a5f5', '#66bb6a', '#ff7043', '#f06292', '#fff176'];
+function confetti() {
+  const layer = $('confetti-layer');
+  if (!layer) return;
+  for (let burst = 0; burst < 3; burst++) {
+    setTimeout(() => {
+      for (let i = 0; i < 60; i++) {
+        const p   = document.createElement('div');
+        p.className = 'cp';
+        const c   = CC[Math.floor(Math.random() * CC.length)];
+        const sz  = rnd(7, 14);
+        const dur = rnd(2.5, 5);
+        const del = rnd(0, 1.5);
+        const circ = Math.random() > 0.5;
+        p.style.cssText = `left:${rnd(5, 95)}%;width:${sz}px;height:${sz}px;background:${c};border-radius:${circ ? '50%' : '2px'};animation:cpFall ${dur}s ease ${del}s forwards`;
+        layer.appendChild(p);
+        setTimeout(() => p.remove(), (dur + del + 1) * 1000);
+      }
+    }, burst * 600);
+  }
+}
+
+/* ============================================================
+   REPLAY
+   ============================================================ */
+function replay() {
+  const a = $('audio');
+  if (a) { a.pause(); a.currentTime = 0; }
+
+  S.candleBlown = false;
+  S.shakeCount  = 0;
+  updateRing();
+
+  const fw = $('flame-wrap');
+  const fi = $('flame-inner');
+  const sm = $('smoke');
+  const si = $('shake-inst');
+  const fb = $('fallback-btn');
+
+  if (fi) { fi.style.opacity = '1'; fi.style.transform = 'scaleY(1)'; fi.style.transition = ''; fi.style.animation = ''; }
+  if (fw) { fw.style.opacity = '1'; fw.style.transition = ''; }
+  if (sm) sm.classList.remove('on');
+  if (si) { si.style.display = ''; si.style.opacity = '1'; si.style.transition = ''; }
+  if (fb) fb.textContent = '🎊 Tap if shake not working';
+
+  const wish = $('wish-sec');
+  if (wish) wish.classList.remove('visible');
+
+  const cl = $('confetti-layer');
+  if (cl) cl.innerHTML = '';
+
+  initSlideshow();
+  document.querySelector('.cake-sec')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  initPassword();
+  boot();
+});
+</script>
+</body>
+</html>
